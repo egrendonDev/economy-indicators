@@ -1,17 +1,17 @@
 {
-  "last_updated": "2026-11-24T18:24:37.686Z",
-  "last_updated_date": "2026-11-23",
-  "signal": "caution",
-  "conditions_met": 1,
+  "last_updated": "2026-12-02T03:41:32.745Z",
+  "last_updated_date": "2026-11-30",
+  "signal": "calm",
+  "conditions_met": 0,
   "vix": {
     "current": {
-      "date": "2026-11-23",
-      "value": 26.62
+      "date": "2026-11-30",
+      "value": 21.96
     },
     "percentile_threshold": 90,
     "percentile_window_years": 3,
-    "percentile_value": 22.38,
-    "condition_met": true,
+    "percentile_value": 22.78,
+    "condition_met": false,
     "history": [
       {
         "date": "1990-01-02",
@@ -37304,38 +37304,42 @@
       {
         "date": "2026-11-23",
         "value": 26.62
+      },
+      {
+        "date": "2026-11-24",
+        "value": 26.36
+      },
+      {
+        "date": "2026-11-25",
+        "value": 28.29
+      },
+      {
+        "date": "2026-11-26",
+        "value": 26.8
+      },
+      {
+        "date": "2026-11-27",
+        "value": 23.81
+      },
+      {
+        "date": "2026-11-30",
+        "value": 21.96
       }
     ]
   },
   "sp500": {
     "current": {
-      "date": "2026-11-23",
-      "value": 7237.17
+      "date": "2026-11-30",
+      "value": 7344.73
     },
     "rolling_ath": {
       "date": "2026-10-06",
       "value": 7818.93
     },
-    "drawdown_pct": -7.44040424968634,
+    "drawdown_pct": -6.064768452972475,
     "drawdown_threshold_pct": -20,
     "condition_met": false,
     "history": [
-      {
-        "date": "2016-11-25",
-        "value": 2213.35
-      },
-      {
-        "date": "2016-11-28",
-        "value": 2201.72
-      },
-      {
-        "date": "2016-11-29",
-        "value": 2204.66
-      },
-      {
-        "date": "2016-11-30",
-        "value": 2198.81
-      },
       {
         "date": "2016-12-01",
         "value": 2191.08
@@ -47367,6 +47371,22 @@
       {
         "date": "2026-11-23",
         "value": 7237.17
+      },
+      {
+        "date": "2026-11-24",
+        "value": 7201.09
+      },
+      {
+        "date": "2026-11-25",
+        "value": 7182.78
+      },
+      {
+        "date": "2026-11-27",
+        "value": 7297.49
+      },
+      {
+        "date": "2026-11-30",
+        "value": 7344.73
       }
     ]
   }
