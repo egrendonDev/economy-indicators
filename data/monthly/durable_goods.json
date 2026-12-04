@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T08:21:50.986Z",
+  "last_updated": "2026-12-04T15:26:19.316Z",
   "indicators": [
     {
       "id": "durable_goods",
@@ -13,7 +13,7 @@
       "category": "macro",
       "latest": {
         "date": "2026-10-01",
-        "value": 346717
+        "value": 346848
       },
       "history": [
         {
@@ -154,11 +154,11 @@
         },
         {
           "date": "2026-09-01",
-          "value": 345942
+          "value": 346022
         },
         {
           "date": "2026-10-01",
-          "value": 346717
+          "value": 346848
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T08:21:50.986Z",
+  "last_updated": "2026-12-04T15:26:19.316Z",
   "indicators": [
     {
       "id": "ism_pmi",
@@ -12,14 +12,10 @@
       "importance": "high",
       "category": "macro",
       "latest": {
-        "date": "2026-10-01",
-        "value": 12681
+        "date": "2026-11-01",
+        "value": 12697
       },
       "history": [
-        {
-          "date": "2023-11-01",
-          "value": 12859
-        },
         {
           "date": "2023-12-01",
           "value": 12872
@@ -154,11 +150,15 @@
         },
         {
           "date": "2026-09-01",
-          "value": 12662
+          "value": 12664
         },
         {
           "date": "2026-10-01",
-          "value": 12681
+          "value": 12684
+        },
+        {
+          "date": "2026-11-01",
+          "value": 12697
         }
       ]
     }
