@@ -1,17 +1,17 @@
 {
-  "last_updated": "2026-12-09T21:50:33.049Z",
-  "last_updated_date": "2026-12-08",
-  "signal": "calm",
-  "conditions_met": 0,
+  "last_updated": "2026-12-17T13:51:21.062Z",
+  "last_updated_date": "2026-12-16",
+  "signal": "caution",
+  "conditions_met": 1,
   "vix": {
     "current": {
-      "date": "2026-12-08",
-      "value": 21.83
+      "date": "2026-12-15",
+      "value": 25.4
     },
     "percentile_threshold": 90,
     "percentile_window_years": 3,
-    "percentile_value": 22.91,
-    "condition_met": false,
+    "percentile_value": 23.37,
+    "condition_met": true,
     "history": [
       {
         "date": "1990-01-02",
@@ -37348,42 +37348,42 @@
       {
         "date": "2026-12-08",
         "value": 21.83
+      },
+      {
+        "date": "2026-12-09",
+        "value": 20.73
+      },
+      {
+        "date": "2026-12-10",
+        "value": 26.23
+      },
+      {
+        "date": "2026-12-11",
+        "value": 23.25
+      },
+      {
+        "date": "2026-12-14",
+        "value": 24.61
+      },
+      {
+        "date": "2026-12-15",
+        "value": 25.4
       }
     ]
   },
   "sp500": {
     "current": {
-      "date": "2026-12-08",
-      "value": 7257.08
+      "date": "2026-12-16",
+      "value": 6974.08
     },
     "rolling_ath": {
       "date": "2026-10-06",
       "value": 7818.93
     },
-    "drawdown_pct": -7.185765827293508,
+    "drawdown_pct": -10.805186898974672,
     "drawdown_threshold_pct": -20,
     "condition_met": false,
     "history": [
-      {
-        "date": "2016-12-12",
-        "value": 2256.96
-      },
-      {
-        "date": "2016-12-13",
-        "value": 2271.72
-      },
-      {
-        "date": "2016-12-14",
-        "value": 2253.28
-      },
-      {
-        "date": "2016-12-15",
-        "value": 2262.03
-      },
-      {
-        "date": "2016-12-16",
-        "value": 2258.07
-      },
       {
         "date": "2016-12-19",
         "value": 2262.53
@@ -47407,6 +47407,30 @@
       {
         "date": "2026-12-08",
         "value": 7257.08
+      },
+      {
+        "date": "2026-12-09",
+        "value": 7258.07
+      },
+      {
+        "date": "2026-12-10",
+        "value": 7046.57
+      },
+      {
+        "date": "2026-12-11",
+        "value": 7066.17
+      },
+      {
+        "date": "2026-12-14",
+        "value": 6984.58
+      },
+      {
+        "date": "2026-12-15",
+        "value": 6893.46
+      },
+      {
+        "date": "2026-12-16",
+        "value": 6974.08
       }
     ]
   }
