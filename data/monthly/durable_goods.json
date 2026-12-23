@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22T14:40:28.874Z",
+  "last_updated": "2026-12-23T14:27:19.041Z",
   "indicators": [
     {
       "id": "durable_goods",
@@ -12,14 +12,10 @@
       "importance": "medium",
       "category": "macro",
       "latest": {
-        "date": "2026-10-01",
-        "value": 346848
+        "date": "2026-11-01",
+        "value": 340567
       },
       "history": [
-        {
-          "date": "2023-11-01",
-          "value": 298570
-        },
         {
           "date": "2023-12-01",
           "value": 304324
@@ -158,7 +154,11 @@
         },
         {
           "date": "2026-10-01",
-          "value": 346848
+          "value": 346253
+        },
+        {
+          "date": "2026-11-01",
+          "value": 340567
         }
       ]
     }
