@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-01T13:52:09.212Z",
+  "last_updated": "2026-12-24T14:28:40.227Z",
   "indicators": [
     {
       "id": "weekly_hours",
@@ -12,18 +12,10 @@
       "importance": "medium",
       "category": "macro",
       "latest": {
-        "date": "2026-09-01",
+        "date": "2026-11-01",
         "value": 34.4
       },
       "history": [
-        {
-          "date": "2023-10-01",
-          "value": 34.3
-        },
-        {
-          "date": "2023-11-01",
-          "value": 34.4
-        },
         {
           "date": "2023-12-01",
           "value": 34.4
@@ -158,6 +150,14 @@
         },
         {
           "date": "2026-09-01",
+          "value": 34.4
+        },
+        {
+          "date": "2026-10-01",
+          "value": 34.4
+        },
+        {
+          "date": "2026-11-01",
           "value": 34.4
         }
       ]

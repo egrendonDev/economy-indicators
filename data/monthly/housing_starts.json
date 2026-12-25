@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-01T13:52:09.212Z",
+  "last_updated": "2026-12-24T14:28:40.227Z",
   "indicators": [
     {
       "id": "housing_starts",
@@ -12,18 +12,10 @@
       "importance": "medium",
       "category": "residential",
       "latest": {
-        "date": "2026-09-01",
-        "value": 1221
+        "date": "2026-11-01",
+        "value": 1191
       },
       "history": [
-        {
-          "date": "2023-10-01",
-          "value": 1380
-        },
-        {
-          "date": "2023-11-01",
-          "value": 1522
-        },
         {
           "date": "2023-12-01",
           "value": 1504
@@ -154,11 +146,19 @@
         },
         {
           "date": "2026-08-01",
-          "value": 1288
+          "value": 1280
         },
         {
           "date": "2026-09-01",
-          "value": 1221
+          "value": 1197
+        },
+        {
+          "date": "2026-10-01",
+          "value": 1282
+        },
+        {
+          "date": "2026-11-01",
+          "value": 1191
         }
       ]
     }
