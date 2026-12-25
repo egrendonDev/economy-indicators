@@ -218,7 +218,9 @@ const CHART_RANGES = [
   { key: 'max', label: 'Max', years: null }
 ];
 let buySignalState = null;
-let buySignalActiveRange = { sp500: '4y', vix: '4y', combined: '4y' };
+// One shared range for all three charts, so a pick on any of them applies to all.
+const DEFAULT_CHART_RANGE = '2y';
+let buySignalActiveRange = DEFAULT_CHART_RANGE;
 // Per-chart hover metadata (history array + coordinate mappers) populated by
 // each render*Chart() call below. Used by updateBuySignalCrosshair() to place
 // the synced crosshair correctly regardless of which range each chart is
@@ -229,11 +231,10 @@ function filterByRange(history, years) {
   return years == null ? history : lastNYears(history, years);
 }
 
-function rangeButtonsHTML(chartKey) {
-  const active = buySignalActiveRange[chartKey];
+function rangeButtonsHTML() {
   return `<div style="display:flex;gap:4px;margin-bottom:6px">${CHART_RANGES.map(r => {
-    const isActive = r.key === active;
-    return `<button data-chart="${chartKey}" data-range="${r.key}" onclick="setChartRange('${chartKey}','${r.key}')"
+    const isActive = r.key === buySignalActiveRange;
+    return `<button data-range="${r.key}" onclick="setChartRange('${r.key}')"
       style="font-size:10px;padding:2px 9px;border-radius:12px;cursor:pointer;
       border:1px solid ${isActive ? '#58a6ff' : '#30363d'};
       background:${isActive ? 'rgba(88,166,255,0.15)' : 'transparent'};
@@ -292,8 +293,8 @@ function renderCombinedChart(rangeKey) {
 
 // ─── HOVER CROSSHAIR (Buy Signal tab) ─────────────────────────────────────────
 // One shared date-synced crosshair across all three stacked charts: hovering
-// any of them lines up the same calendar date on the other two, even if each
-// chart is currently zoomed to a different range (1Y vs Max, etc).
+// any of them lines up the same calendar date on the other two, even when
+// their spans differ (on Max, VIX goes back to 1990 but the others stop at 10yr).
 
 function formatFullDate(dateStr) {
   const d = new Date(dateStr + 'T00:00:00');
@@ -401,17 +402,21 @@ function updateBuySignalCrosshair(clientX) {
   if (ro) ro.innerHTML = readoutParts.join('<span style="color:var(--border)">&nbsp;&nbsp;|&nbsp;&nbsp;</span>');
 }
 
-function setChartRange(chartKey, rangeKey) {
-  buySignalActiveRange[chartKey] = rangeKey;
-  document.querySelectorAll(`button[data-chart="${chartKey}"]`).forEach(b => {
+function renderBuySignalCharts(rangeKey) {
+  renderSp500Chart(rangeKey);
+  renderVixChart(rangeKey);
+  renderCombinedChart(rangeKey);
+}
+
+function setChartRange(rangeKey) {
+  buySignalActiveRange = rangeKey;
+  document.querySelectorAll('#buy-signal-card button[data-range]').forEach(b => {
     const isActive = b.dataset.range === rangeKey;
     b.style.borderColor = isActive ? '#58a6ff' : '#30363d';
     b.style.background  = isActive ? 'rgba(88,166,255,0.15)' : 'transparent';
     b.style.color       = isActive ? '#58a6ff' : '#8b949e';
   });
-  if (chartKey === 'sp500')    renderSp500Chart(rangeKey);
-  if (chartKey === 'vix')      renderVixChart(rangeKey);
-  if (chartKey === 'combined') renderCombinedChart(rangeKey);
+  renderBuySignalCharts(rangeKey);
 }
 
 async function renderBuySignalCard() {
@@ -460,7 +465,7 @@ async function renderBuySignalCard() {
     percentileValue: data.vix.percentile_value,
     drawdownThresholdPct: data.sp500.drawdown_threshold_pct
   };
-  buySignalActiveRange = { sp500: '4y', vix: '4y', combined: '4y' };
+  buySignalActiveRange = DEFAULT_CHART_RANGE;
 
   container.innerHTML = `<div class="ind-card ${data.signal === 'buy' ? 'green' : data.signal === 'caution' ? 'orange' : ''}" style="width:100%;margin-bottom:24px">
     <div class="card-top">
@@ -474,14 +479,14 @@ async function renderBuySignalCard() {
       <span>S&amp;P 500 <strong style="color:${lineColor}">${data.sp500.current.value.toLocaleString('en-US', { maximumFractionDigits: 0 })}</strong> <span style="color:var(--muted)">- max available window (FRED 10yr cap)</span></span>
       <a href="https://www.google.com/finance/quote/.INX:INDEXSP" target="_blank" class="badge" style="color:var(--blue);border-color:var(--blue);background:#0d1f38;text-decoration:none">Google Finance</a>
     </div>
-    ${rangeButtonsHTML('sp500')}
+    ${rangeButtonsHTML()}
     <div id="chart-sp500"></div>
 
     <div style="font-size:12px;color:var(--text);margin:12px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
       <span>VIX <strong style="color:${lineColor}">${data.vix.current.value}</strong> <span style="color:var(--muted)">- full history since 1990</span></span>
       <a href="https://www.google.com/finance/quote/VIX:INDEXCBOE" target="_blank" class="badge" style="color:var(--blue);border-color:var(--blue);background:#0d1f38;text-decoration:none">Google Finance</a>
     </div>
-    ${rangeButtonsHTML('vix')}
+    ${rangeButtonsHTML()}
     <div id="chart-vix"></div>
 
     <div style="font-size:12px;color:var(--text);margin:12px 0 4px">Combined signal view <span style="color:var(--muted)">- capped at 10yr (S&amp;P's FRED limit), both axes real</span></div>
@@ -490,15 +495,13 @@ async function renderBuySignalCard() {
       <span style="color:#58a6ff">&#8943; S&amp;P 500 Drawdown % (right)</span>
       <span style="color:#8b949e"><span style="display:inline-block;width:10px;height:10px;background:#bc8cff;opacity:0.7;border-radius:2px;vertical-align:-1px;margin-right:3px"></span>Both conditions met (past buy signal)</span>
     </div>
-    ${rangeButtonsHTML('combined')}
+    ${rangeButtonsHTML()}
     <div id="chart-combined"></div>
 
     <div class="card-desc" style="margin-top:10px">Signal is <strong>${data.conditions_met}/2</strong> conditions met - VIX at or above its trailing ${data.vix.percentile_window_years}yr ${data.vix.percentile_threshold}th percentile (${data.vix.condition_met ? 'met' : 'not met'}), and S&amp;P 500 down ${Math.abs(data.sp500.drawdown_threshold_pct)}%+ from its rolling all-time high (${data.sp500.condition_met ? 'met' : 'not met'}, currently ${data.sp500.drawdown_pct.toFixed(1)}%).</div>
   </div>`;
 
-  renderSp500Chart('4y');
-  renderVixChart('4y');
-  renderCombinedChart('4y');
+  renderBuySignalCharts(buySignalActiveRange);
 
   // Bind the shared hover listener once. container's innerHTML gets replaced
   // on every renderBuySignalCard() call, but the container node itself
