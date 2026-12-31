@@ -1,12 +1,12 @@
 {
-  "last_updated": "2026-12-24T14:28:41.144Z",
-  "last_updated_date": "2026-12-23",
+  "last_updated": "2026-12-31T14:57:14.258Z",
+  "last_updated_date": "2026-12-30",
   "signal": "calm",
   "conditions_met": 0,
   "vix": {
     "current": {
-      "date": "2026-12-22",
-      "value": 17.35
+      "date": "2026-12-30",
+      "value": 16.82
     },
     "percentile_threshold": 90,
     "percentile_window_years": 3,
@@ -37388,38 +37388,42 @@
       {
         "date": "2026-12-22",
         "value": 17.35
+      },
+      {
+        "date": "2026-12-23",
+        "value": 15.68
+      },
+      {
+        "date": "2026-12-24",
+        "value": 14.82
+      },
+      {
+        "date": "2026-12-28",
+        "value": 15.43
+      },
+      {
+        "date": "2026-12-29",
+        "value": 15.55
+      },
+      {
+        "date": "2026-12-30",
+        "value": 16.82
       }
     ]
   },
   "sp500": {
     "current": {
-      "date": "2026-12-23",
-      "value": 7378.44
+      "date": "2026-12-30",
+      "value": 7331.44
     },
     "rolling_ath": {
       "date": "2026-10-06",
       "value": 7818.93
     },
-    "drawdown_pct": -5.6336352928086155,
+    "drawdown_pct": -6.2347405591302225,
     "drawdown_threshold_pct": -20,
     "condition_met": false,
     "history": [
-      {
-        "date": "2016-12-27",
-        "value": 2268.88
-      },
-      {
-        "date": "2016-12-28",
-        "value": 2249.92
-      },
-      {
-        "date": "2016-12-29",
-        "value": 2249.26
-      },
-      {
-        "date": "2016-12-30",
-        "value": 2238.83
-      },
       {
         "date": "2017-01-03",
         "value": 2257.83
@@ -47451,6 +47455,22 @@
       {
         "date": "2026-12-23",
         "value": 7378.44
+      },
+      {
+        "date": "2026-12-24",
+        "value": 7430.93
+      },
+      {
+        "date": "2026-12-28",
+        "value": 7418.97
+      },
+      {
+        "date": "2026-12-29",
+        "value": 7393.4
+      },
+      {
+        "date": "2026-12-30",
+        "value": 7331.44
       }
     ]
   }
