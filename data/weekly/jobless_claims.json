@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-26T13:50:06.631Z",
+  "last_updated": "2027-01-02T14:07:27.975Z",
   "indicators": [
     {
       "id": "jobless_claims",
@@ -11,14 +11,10 @@
       "type": "leading",
       "importance": "high",
       "latest": {
-        "date": "2026-12-19",
-        "value": 181000
+        "date": "2026-12-26",
+        "value": 188000
       },
       "history": [
-        {
-          "date": "2024-12-28",
-          "value": 212000
-        },
         {
           "date": "2025-01-04",
           "value": 206000
@@ -425,11 +421,15 @@
         },
         {
           "date": "2026-12-12",
-          "value": 181000
+          "value": 180000
         },
         {
           "date": "2026-12-19",
-          "value": 181000
+          "value": 182000
+        },
+        {
+          "date": "2026-12-26",
+          "value": 188000
         }
       ]
     }
